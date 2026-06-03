@@ -1,524 +1,235 @@
-<div id="home"></div>
-<nav class="top-navbar" [class.scrolled]="isScrolled" >
+<main id="home" class="site-shell">
+  <nav class="top-navbar" [class.scrolled]="isScrolled">
+    <a href="#home" class="nav-brand" aria-label="Nxtiplus Technologies home" (click)="closeMenu()">
+      <span class="logo-mark">
+        <img src="/assets/nxtilogo.png" alt="Nxtiplus Technologies logo">
+      </span>
+      <span>Nxtiplus Technologies</span>
+    </a>
 
-  <!-- LOGO -->
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen"
+      (click)="toggleMenu()">
+      <i class="pi" [ngClass]="menuOpen ? 'pi-times' : 'pi-bars'"></i>
+    </button>
 
-  <a href="#home" class="nav-brand">
-
-    <div class="logo-circle">
-      <img src="/assets/nxtilogo.png" alt="Logo">
-    </div>
-
-    <span>Nxtiplus Technologies</span>
-
-  </a>
-
-  <!-- HAMBURGER -->
-
-  <button
-  class="hamburger"
-  type="button"
-  (click)="toggleMenu()">
-  ☰
-</button>
-
-<ul class="nav-menu" [class.active]="menuOpen">
-
-  <li><a href="#home" (click)="closeMenu()">Home</a></li>
-  <li><a href="#about" (click)="closeMenu()">About</a></li>
-  <li><a href="#services" (click)="closeMenu()">Services</a></li>
-  <li><a href="#products" (click)="closeMenu()">Products</a></li>
-  <li><a href="#technologies" (click)="closeMenu()">Technologies</a></li>
-  <li><a href="#contact" (click)="closeMenu()">Contacts</a></li>
-
-</ul>
-
-</nav>
-<img src="assets/hero.jpg" alt="Hero Image" style="width: 100%; height: 750px;; " class="hero-image"><p id="about"></p>
-<!-- ABOUT US -->
-
-<div class="section">
-
-  <h2 class="title">About Us</h2>
-  <p class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </p>
-
-  <p-card>
-
-    <h3 class="heading">Company Profile</h3>
-
-    <p>
-      <span class="highlight">Nxtiplus Technologies</span>provide business solutions and IT services to small and mid-sized organizations in 
-      India and abroad.As a multinational corporation, we are leaders in technology and consulting services comprising a team of 
-      <span class="highlight">Highly-Skilled, Innovative, Experienced, Reliable, and Efficient Teams of Designers and Programmers.</span></p>
-
-      <p>We inspire to deliver next-generation application software and the latest technologies to enterprises to solve their problems 
-        in a fast and cost-effective way. We work by following the customer-first approach and aspire for customer satisfaction. We aim 
-        to be the best solutions provider for worth and integrity for organizations present all over the world.</p>
-
-
-    <h3 class="heading">Philosophy</h3>
-
-    <ul>
-      <li style="font-weight: bold; font-size: 1.2em; color: #696969;">Vision</li>
-      To achieve <span style="color:#14B1E7;">Global Leadership</span> that provides high-quality <span style="color:#14B1E7;">business solutions</span> with latest technology,<span style="color:#14B1E7;"> delivered by best-in-classs people.</span>
-      <li style="font-weight: bold; font-size: 1.2em; color: #696969;">Mission</li>
-      To be known as the best Software solutions provider for<span style="color:#14B1E7;"> worth </span>and <span style="color:#14B1E7;">integrity</span>.
+    <ul class="nav-menu" [class.active]="menuOpen">
+      <li *ngFor="let item of navItems">
+        <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+      </li>
     </ul>
-  </p-card>
-
-</div>
-<!--Management Team-->
-
-<div class="section" id="management">
-
-  <h2 class="heading">Management Team</h2>
-
-  <!-- ========================= -->
-  <!-- DIRECTOR 1 -->
-  <!-- ========================= -->
-
-  <p-card class="director-card">
-
-    <h3 class="name-title">
-      Binay Chandra Ghosh
-    </h3>
-
-    <p class="designation">
-      Director
-    </p>
-
-    <img
-      src="/assets/01.png"
-      alt="Binay Chandra Ghosh"
-      class="profile-image"><br>
-
-    <div class="qualification">
-      MCA, MBA
-    </div>
-
-    <hr>
-
-    <p class="description">
-
-      <span class="highlight">
-        Binay Chandra Ghosh
-      </span>
-
-      - a veteran of the IT service industry with over 25+ years of experience
-      in IT Management and Consulting. Expertise in Business Process Analysis
-      and Project Planner.
-
-      Holds
-
-      <span class="highlight">
-        Master of Computer Application
-      </span>
-
-      degree from Madan Mohan Malviya Engineering College,
-      Gorakhpur, Uttar Pradesh, India.
-
-      He has extensive experience in the fields of custom software development,
-      SAP Implementation, and customized ERP of various segments ranging from
-      Engineering and Construction, Cement, Infrastructure, Real Estate,
-      Education, Information Technology, Fertilizers, and Healthcare Industries.
-
-    </p>
-
-
-
-
-  <!-- ========================= -->
-  <!-- DIRECTOR 2 -->
-  <!-- ========================= -->
-
-    <h3 class="name-title">
-      Dr. A K Anand
-    </h3>
-
-    <p class="designation">
-      Director
-    </p>
-
-    <img
-      src="/assets/01.png"
-      alt="Dr. A K Anand"
-      class="profile-image"><br>
-
-    <div class="qualification">
-      MBA, B.Tech
-    </div>
-
-    <hr>
-
-    <p class="description">
-
-      <span class="highlight">
-        Dr. A K Anand
-      </span>
-
-      has more than 10 years of experience in the Sales and Marketing
-      of various segments such as Automotive, BFSI, White Goods,
-      and Manufacturing in Domestic and International markets.
-
-      Holds
-
-      <span class="highlight">
-        Master of Business Administration and Doctorate in Management
-      </span>
-
-      with specialization in Marketing Management.
-
-      He is guiding the company in Product Development,
-      Market Segmentation, Product Positioning,
-      and CRM-based Sales.
-
-    </p>
-
-
-
-
-  <!-- ========================= -->
-  <!-- DIRECTOR 3 -->
-  <!-- ========================= -->
-
-
-
-    <h3 class="name-title">
-      Dr. Jia Lal
-    </h3>
-
-    <p class="designation">
-      Director
-    </p>
-
-    <img
-      src="/assets/01.png"
-      alt="Dr. Jia Lal"
-      class="profile-image"><br>
-
-    <div class="qualification">
-      Ph.D IIT Roorkee
-    </div>
-
-    <hr>
-
-    <p class="description">
-
-      <span class="highlight">
-        Dr. Jia Lal
-      </span>
-
-      is a Leader and key client engagement expert in the IT Service Industry
-      with over 40 years of experience in IT Management and Consulting.
-
-      He has extensive experience in setting up Education Systems and has
-      successfully transformed IT Infrastructure, ERP, and SAP automation
-      solutions for various clients.
-
-      Holds
-
-      <span class="highlight">
-        a Ph.D from IIT Roorkee
-      </span>
-
-      and served as former Vice President of
-      JIL Information Technology Limited
-      (IT arm of Jaypee Group).
-
-      He guides Product Development,
-      Automation, and latest technology implementation.
-
-    </p>
-
-  </p-card>
-
-</div>
-<!-- SERVICES -->
-
-<div class="section" id="services">
-
-  <h2 class="title">Our Services</h2>
-  <p class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </p>
-
-  <p-card>
-
-    <p>
-      We provide software development, maintenance and independent IT services to companies in <span class="highlight">education, real estate, housing society,security
-      services, infrastructure, engineering & construction, cement, IT, banking, finance, insurance, healthcare, manufacturing and other domains.</span></p>
-
-
-     <p> For <span class="highlight">education segments</span> a universal system built for entire Academic and Professional Institution in one place such as University, College,
-      Engineering College, B.Ed, ITI, Govt. School, Private School etc. run on the latest plateform <span style="color:#FF6347 ">Angular ,Node.Js and MS SQL.</span>
-    </p>
-
-  </p-card>
-
-</div>
-
-<div class="services-section">
-
-  <div
-    class="service-card"
-    *ngFor="let service of services">
-
-    <!-- IMAGE -->
-
-    <img
-      [src]="service.image"
-      [alt]="service.title"
-      class="service-image">
-
-    <!-- OVERLAY -->
-
-    <div class="overlay">
-
-      <h3>
-        {{ service.title }}
-      </h3>
-      <h2>
-        {{ service.description }}
-      </h2>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- PRODUCTS -->
-
-<div class="section" id="products">
-
-  <h2 class="title">Our Products</h2>
-
-  <p class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </p>
-
-  <p class="feature-text">
-    Features :
-    Cost Effective,
-    Highly Customizable,
-    Web Based Solutions
-  </p>
-
-  <div class="table-wrapper">
-  <p-table
-    [value]="products"
-    responsiveLayout="scroll"
-    class="custom-table">
-    
-
-    <!-- HEADER -->
-
-    <ng-template pTemplate="header">
-
-      <tr>
-
-        <th>Segments</th>
-
-        <th>Product Code</th>
-
-        <th>Product Name</th>
-
-        <th>Product Desc</th>
-
-      </tr>
-
-    </ng-template>
-
-    <!-- BODY -->
-
-    <ng-template
-      pTemplate="body"
-      let-product
-      let-rowIndex="rowIndex">
-
-      <tr
-        [ngClass]="{
-          'red-row': rowIndex % 2 == 0,
-          'blue-row': rowIndex % 2 != 0
-        }">
-
-        <td>{{ product.segment }}</td>
-
-        <td>{{ product.code }}</td>
-
-        <td>{{ product.name }}</td>
-
-        <td>{{ product.desc }}</td>
-
-      </tr>
-
-    </ng-template>
-
-  </p-table>
-
-</div>
-</div>
-
-
-<!-- TECHNOLOGIES -->
-
-<div class="section" id="technologies">
-
-  <h2 class="title">
-    Our Technologies
-  </h2>
-
-  <p class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </p>
-
-  <div class="technology-grid">
-
-    <p-card
-      class="technology-card"
-      *ngFor="let tech of technologies">
-
-      <h2 class="tech-title">
-        {{ tech.name }}
-      </h2>
-
-      <p class="tech-description">
-        {{ tech.description }}
+  </nav>
+
+  <section class="hero-section" aria-labelledby="hero-title">
+    <img src="/assets/hero.jpg" alt="Nxtiplus technology workspace" class="hero-image">
+    <div class="hero-scrim"></div>
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow">Business software, ERP, SAP, web and mobile systems</p>
+      <h1 id="hero-title">Nxtiplus Technologies</h1>
+      <p class="hero-copy">
+        Practical technology teams for organizations that need dependable software,
+        modern interfaces, and implementation support from discovery to deployment.
       </p>
 
-    </p-card>
-
-  </div>
-
-</div>
-
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-
-  <h2 class="contact-title">Contact us</h2>
-
-  <div class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <div class="contact-container">
-
-    <!-- MAP -->
-
-    <div class="map-box">
-      <iframe
-        src="https://www.google.com/maps?q=689,%20Niti%20Khand%203,%20Indirapuram,%20Ghaziabad&output=embed"
-        width="100%"
-        height="100%"
-        style="border:0;"
-        allowfullscreen=""
-        loading="lazy">
-      </iframe>
+      <div class="hero-actions">
+        <a href="#services" class="primary-action" (click)="closeMenu()">Explore services</a>
+        <a href="#contact" class="secondary-action" (click)="closeMenu()">Start a project</a>
+      </div>
     </div>
 
-    <!-- FORM -->
+    <div class="mission-panel" aria-label="Company highlights">
+      <div class="stat" *ngFor="let stat of stats">
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+    </div>
+  </section>
 
-    <div class="form-box">
-
-      <input
-        pInputText
-        type="text"
-        placeholder="Full Name"
-        class="form-control">
-
-      <input
-        pInputText
-        type="email"
-        placeholder="Your Email"
-        class="form-control">
-
-      <input
-        pInputNumber
-        type="text"
-        placeholder="Your Phone"
-        class="form-control">
-
-      <p-select
-        [options]="contactServices"
-        optionLabel="label"
-        placeholder=" "
-        styleClass="form-dropdown"
-        panelStyleClass="custom-select-panel">
-      </p-select>
-
-      <input
-        pInputText
-        type="requirements"
-        rows="6"
-        placeholder="Your requirements"
-        class="form-control">
-      <!-- <textarea
-        pInputText
-        rows="6"
-        type="text"
-        placeholder="Your requirements"
-        class="form-control">
-      </textarea> -->
-
-      <button
-        pButton
-        type="button"
-        label="Send Message"
-        class="send-btn">
-      </button>
-
+  <section class="content-section about-section" id="about">
+    <div class="section-heading">
+      <span class="section-kicker">About us</span>
+      <h2>Software solutions with a customer-first orbit.</h2>
     </div>
 
-  </div>
+    <div class="about-grid">
+      <article class="glass-panel">
+        <h3>Company Profile</h3>
+        <p>
+          <strong>Nxtiplus Technologies</strong> provides business solutions and IT
+          services to small and mid-sized organizations in India and abroad. The
+          company is powered by highly skilled, innovative, experienced, reliable,
+          and efficient teams of designers and programmers.
+        </p>
+        <p>
+          We deliver next-generation application software and current technologies
+          to solve enterprise problems in fast and cost-effective ways.
+        </p>
+      </article>
 
+      <article class="glass-panel philosophy-panel">
+        <h3>Philosophy</h3>
+        <div>
+          <span>Vision</span>
+          <p>Achieve global leadership through high-quality business solutions, latest technology, delivered by best-in-class people.</p>
+        </div>
+        <div>
+          <span>Mission</span>
+          <p>Be known as a software solutions provider with worth, integrity, and lasting customer satisfaction.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-</section>
-<!-- FOOTER SECTION -->
-
-<footer class="footer-section">
-
-  <div class="footer-container">
-
-    <div class="footer-content">
-
-      <h2>DELHI-NCR</h2>
-
-      <p class="office">Corporate Office</p>
-
-      <p class="footer-line">
-        <strong>Phone :</strong> +91-9873-71-2634
-      </p>
-
-      <p class="footer-line">
-        <strong>E-mail:</strong> info@nxtiplus.com
-      </p>
-
-      <p class="address">
-        #689,Niti Khand-III,Indirapuram Ghaziabad-201010, Uttar Pradesh, India
-      </p>
-
-      <p class="copyright">
-        Copyright © 2017 Nxtiplus Technologies Private Limited
-      </p>
-
+  <section class="content-section management-section" id="management">
+    <div class="section-heading compact">
+      <span class="section-kicker">Leadership</span>
+      <h2>Management Team</h2>
     </div>
 
-  </div>
+    <div class="director-grid">
+      <article class="director-card" *ngFor="let director of directors">
+        <img [src]="director.image" [alt]="director.name" class="profile-image">
+        <div>
+          <p class="role">{{ director.role }}</p>
+          <h3>{{ director.name }}</h3>
+          <span class="qualification">{{ director.qualification }}</span>
+          <p>{{ director.bio }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-</footer>
+  <section class="content-section services-intro" id="services">
+    <div class="section-heading">
+      <span class="section-kicker">Services</span>
+      <h2>Build, modernize, deploy, and support business platforms.</h2>
+    </div>
+    <p class="section-lede">
+      We provide software development, maintenance, and independent IT services for
+      education, real estate, housing society, security services, infrastructure,
+      engineering and construction, cement, banking, finance, insurance,
+      healthcare, manufacturing, and other domains.
+    </p>
+  </section>
 
+  <section class="services-grid" aria-label="Nxtiplus services">
+    <article class="service-card" *ngFor="let service of services">
+      <img [src]="service.image" [alt]="service.title">
+      <div class="service-overlay">
+        <span>0{{ services.indexOf(service) + 1 }}</span>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-section products-section" id="products">
+    <div class="section-heading compact">
+      <span class="section-kicker">Products</span>
+      <h2>Configurable modules for enterprise and education workflows.</h2>
+    </div>
+
+    <div class="feature-strip">
+      <span>Cost effective</span>
+      <span>Highly customizable</span>
+      <span>Web based solutions</span>
+    </div>
+
+    <div class="table-wrapper">
+      <p-table [value]="products" responsiveLayout="scroll" styleClass="custom-table">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Segment</th>
+            <th>Code</th>
+            <th>Product</th>
+            <th>Description</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr>
+            <td>{{ product.segment }}</td>
+            <td>{{ product.code || 'SAP' }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.desc }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </section>
+
+  <section class="content-section technologies-section" id="technologies">
+    <div class="section-heading compact">
+      <span class="section-kicker">Technologies</span>
+      <h2>Reliable stacks for products that need to last.</h2>
+    </div>
+
+    <div class="technology-grid">
+      <article class="technology-card" *ngFor="let tech of technologies">
+        <!-- <span>{{ tech.name.slice(0, 2) }}</span> -->
+         <br>
+        <h3>{{ tech.name }}</h3>
+        <p>{{ tech.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-copy">
+      <span class="section-kicker">Contact</span>
+      <h2>Tell us what you want to build.</h2>
+      <p>
+        Reach the Delhi-NCR corporate office for software development, ERP,
+        SAP, training, and implementation support.
+      </p>
+      <div class="contact-points">
+        <a href="tel:+919873712634"><i class="pi pi-phone"></i> +91-9873-71-2634</a>
+        <a href="mailto:info@nxtiplus.com"><i class="pi pi-envelope"></i> info@nxtiplus.com</a>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="map-box">
+        <iframe
+          title="Nxtiplus Technologies location"
+          src="https://www.google.com/maps?q=689,%20Niti%20Khand%203,%20Indirapuram,%20Ghaziabad&output=embed"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <form class="form-box">
+        <input pInputText type="text" placeholder="Full name" class="form-control" aria-label="Full name">
+        <input pInputText type="email" placeholder="Email address" class="form-control" aria-label="Email address">
+        <input pInputText type="tel" placeholder="Phone number" class="form-control" aria-label="Phone number">
+        <div class="service-select-wrapper">
+        <p-select
+          [(ngModel)]="selectedService"
+          name="selectedService"
+          [options]="contactServices"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select service"
+          styleClass="service-select">
+        </p-select>
+        </div>
+        <textarea pInputText rows="5" placeholder="Project requirements" class="form-control textarea-control" aria-label="Project requirements"></textarea>
+        <button pButton type="button" label="Send Message" icon="pi pi-send" class="send-btn"></button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer-section">
+    <div>
+      <img src="/assets/nxtilogo.png" alt="Nxtiplus Technologies logo">
+      <strong>Nxtiplus Technologies Private Limited</strong>
+    </div>
+    <p>#689, Niti Khand-III, Indirapuram Ghaziabad-201010, Uttar Pradesh, India</p>
+    <p>Copyright © 2017 Nxtiplus Technologies Private Limited</p>
+  </footer>
+</main>

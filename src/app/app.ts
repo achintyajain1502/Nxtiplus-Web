@@ -1,49 +1,69 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-/* PRIME NG */
+import { FormsModule } from '@angular/forms';
 
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
-import { CardModule } from 'primeng/card';
-import { TagModule } from 'primeng/tag';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-
   imports: [
     CommonModule,
+    FormsModule,
     ButtonModule,
     TableModule,
-    CardModule,
-    TagModule,
     SelectModule,
     InputTextModule
   ],
-
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-
 export class App {
   menuOpen = false;
-  toggleMenu() {
-  this.menuOpen = !this.menuOpen;
-}
-
-closeMenu() {
-  this.menuOpen = false;
-}
-
   isScrolled = false;
+  selectedService = '';
 
-@HostListener('window:scroll', [])
-onWindowScroll() {
-  this.isScrolled = window.scrollY > 30;
-}
+  navItems = [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Products', href: '#products' },
+    { label: 'Technologies', href: '#technologies' },
+    { label: 'Contact', href: '#contact' }
+  ];
+
+  stats = [
+    { value: '10+', label: 'Years leadership experience' },
+    { value: '20', label: 'Business software modules' },
+    { value: '10+', label: 'Industry domains served' }
+  ];
+
+  directors = [
+    {
+      name: 'Binay Chandra Ghosh',
+      role: 'Director',
+      qualification: 'MCA, MBA',
+      image: '/assets/01.png',
+      bio: 'A veteran of the IT service industry with over 25 years of experience in IT management and consulting. He brings deep expertise in business process analysis, project planning, custom software development, SAP implementation, and ERP delivery across engineering, construction, cement, infrastructure, real estate, education, IT, fertilizers, and healthcare.'
+    },
+    {
+      name: 'Dr. A K Anand',
+      role: 'Director',
+      qualification: 'MBA, B.Tech',
+      image: '/assets/01.png',
+      bio: 'An experienced sales and marketing leader across automotive, BFSI, white goods, and manufacturing markets. He guides product development, market segmentation, product positioning, and CRM-based sales strategy.'
+    },
+    {
+      name: 'Dr. Jia Lal',
+      role: 'Advisor',
+      qualification: 'Ph.D IIT Roorkee',
+      image: '/assets/01.png',
+      bio: 'A senior IT service leader with over 40 years of experience in IT management, consulting, education systems, ERP, SAP automation, and infrastructure transformation. He guides product development, automation, and technology implementation.'
+    }
+  ];
 
   products = [
     {
@@ -170,65 +190,77 @@ onWindowScroll() {
 
   services = [
     {
-      image: '/assets/angular-node.jpg',
-      title: 'Angular 13/14 + Node.js + MS SQL',
-      description: 'Product Design and Development'
+      image: '/assets/angular.png',
+      title: 'Angular + Node.js + MS SQL',
+      description: 'Product design, development, and modernization'
     },
     {
       image: '/assets/mobile-app.png',
       title: 'Cross Platform Mobile Apps',
-      description: 'Design,Development & Hosting'
+      description: 'Design, development, deployment, and hosting'
     },
     {
-      image: '/assets/sap.jpg',
+      image: '/assets/sap-new.jpg',
       title: 'SAP Implementation',
-      description: 'Design and development'
+      description: 'Implementation and support for core SAP modules'
     },
     {
       image: '/assets/web-development.jpg',
       title: 'Web Application Development',
-      description: 'Using Angular 13/14 +Node.js+MS SQL'
+      description: 'Responsive enterprise web systems'
     },
     {
       image: '/assets/software.jpg',
       title: 'Custom Software Development',
-      description: 'Design, Development and Hosting'
+      description: 'Tailored workflows for growing organizations'
     },
     {
       image: '/assets/php-mysql.png',
       title: 'ERP Design and Development',
-      description: 'Design, Development and Deployment'
+      description: 'ERP architecture, deployment, and support'
     }
   ];
 
   technologies = [
     {
       name: 'Angular',
-      description: 'Angular is one of the most emerging technologies and very widely spread framework used by IT Industry. Without any doubt this is one of the most popular framework in modern web developing world for UI/UX'
+      description: 'A modern framework for building scalable interfaces, structured workflows, and maintainable enterprise applications.'
     },
     {
       name: 'Node.Js',
-      description: 'Node.Js is one of the most emerging technologies to create server side applications and It is the future of web !. The key benifits using this are fast delivery,high efficiency and quick and easy modification.'
+      description: 'A fast server-side platform for APIs, integrations, and real-time systems with efficient delivery cycles.'
     },
     {
       name: 'React',
-      description: 'React is one of the most emerging technologies and very widely spread framework used by IT Industry. Without any doubt this is one of the most popular framework in modern web developing world for UI/UX'
+      description: 'A flexible UI library used for interactive product experiences and component-driven frontend development.'
     },
     {
       name: 'MS SQL',
-      description: 'MS SQL is one of the main RDBMS that serves a wide range of software application for business intelligence and analysis in corporate environments. It incorporates a set of std. language programming extensions .'
+      description: 'A reliable relational database platform for business intelligence, reporting, and high-volume operational systems.'
     }
   ];
 
   contactServices = [
-  { label: 'Select Services', value: '' },
-  { label: 'Custom Software Design & Development.', value: 'custom-software' },
-  { label: 'Website Design & Development', value: 'website' },
-  { label: 'ERP Design & Development', value: 'erp' },
-  { label: 'Project Based Summer Training', value: 'summer-training' },
-  { label: 'Job Oriented Training', value: 'job-training' },
-  { label: 'SAP Training', value: 'sap-training' },
-  { label: 'SAP Implementation & Support', value: 'sap-support' }
-];
+    { label: 'Custom Software Design & Development', value: 'custom-software' },
+    { label: 'Website Design & Development', value: 'website' },
+    { label: 'ERP Design & Development', value: 'erp' },
+    { label: 'Project Based Summer Training', value: 'summer-training' },
+    { label: 'Job Oriented Training', value: 'job-training' },
+    { label: 'SAP Training', value: 'sap-training' },
+    { label: 'SAP Implementation & Support', value: 'sap-support' }
+  ];
+
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu() {
+    this.menuOpen = false;
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 20;
+  }
 
 }
