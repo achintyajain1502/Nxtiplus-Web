@@ -11,6 +11,11 @@
 npm-debug.log
 yarn-error.log
 
+#env type files
+.env
+src/app/services/supabase.service.ts
+
+
 # IDEs and editors
 .idea/
 .project

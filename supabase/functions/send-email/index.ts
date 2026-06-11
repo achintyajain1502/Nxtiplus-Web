@@ -1,7 +1,7 @@
 import { Resend } from "npm:resend@2.0.0";
 
 const resend = new Resend(
-  Deno.env.get("re_8uJWiqg8_5Bi1LaFcLH6Kd8BucJUFGYSy")
+  Deno.env.get("RESEND_API_KEY")
 );
 
 const corsHeaders = {
