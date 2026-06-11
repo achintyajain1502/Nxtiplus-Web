@@ -1,7 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { SupabaseService } from './services/supabase.service';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
@@ -54,14 +54,14 @@ export class App {
       role: 'Director',
       qualification: 'MBA, B.Tech',
       image: '/assets/01.png',
-      bio: 'An experienced sales and marketing leader across automotive, BFSI, white goods, and manufacturing markets. He guides product development, market segmentation, product positioning, and CRM-based sales strategy.'
+      bio: 'An experienced sales and marketing leader across automotive, BFSI, white goods, and manufacturing markets.He holds a Doctorate in Management with an MBA in Marketing Management. He guides product development, market segmentation, product positioning, and CRM-based sales strategy.'
     },
     {
       name: 'Dr. Jia Lal',
       role: 'Advisor',
       qualification: 'Ph.D IIT Roorkee',
       image: '/assets/01.png',
-      bio: 'A senior IT service leader with over 40 years of experience in IT management, consulting, education systems, ERP, SAP automation, and infrastructure transformation. He guides product development, automation, and technology implementation.'
+      bio: 'A senior IT service leader with over 40 years of experience in IT management, consulting, education systems, ERP, SAP automation, and infrastructure transformation. He holds a Ph.D. from IIT Roorkee and former Vice President of JIL Information Technology Limited.He guides product development, automation, and technology implementation.'
     }
   ];
 
@@ -195,7 +195,7 @@ export class App {
       description: 'Product design, development, and modernization'
     },
     {
-      image: '/assets/mobile-app.png',
+      image: '/assets/cross-app.png',
       title: 'Cross Platform Mobile Apps',
       description: 'Design, development, deployment, and hosting'
     },
@@ -205,12 +205,12 @@ export class App {
       description: 'Implementation and support for core SAP modules'
     },
     {
-      image: '/assets/web-development.jpg',
+      image: '/assets/web-apps.jpg',
       title: 'Web Application Development',
       description: 'Responsive enterprise web systems'
     },
     {
-      image: '/assets/software.jpg',
+      image: '/assets/software-dev.jpg',
       title: 'Custom Software Development',
       description: 'Tailored workflows for growing organizations'
     },
@@ -250,6 +250,71 @@ export class App {
     { label: 'SAP Implementation & Support', value: 'sap-support' }
   ];
 
+  formData = {
+  Full_Name: '',
+  Email: '',
+  Phone: '',
+  Services: '',
+  Requirements: ''
+};
+
+  constructor(
+  private supabaseService: SupabaseService
+  ) {}
+
+  async submitForm() {
+  console.log(this.formData);
+  this.formData.Services = this.selectedService;
+
+  const dataToInsert = {
+    Full_Name: this.formData.Full_Name,
+    Email: this.formData.Email,
+    Phone: this.formData.Phone,
+    Services: this.formData.Services,
+    Requirements: this.formData.Requirements
+  };
+
+  const { error } = await this.supabaseService.supabase
+    .from('Proj')
+    .insert([dataToInsert]);
+
+  if (error) {
+    console.error(error);
+    alert(error.message);
+    return;
+  }
+
+  await fetch(
+  'https://idgvpgfnqkjqquztbvyg.functions.supabase.co/send-email',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      full_name: this.formData.Full_Name,
+      email: this.formData.Email,
+      phone: this.formData.Phone,
+      service: this.formData.Services,
+      requirements: this.formData.Requirements
+    })
+  }
+  );
+
+  alert('Message Sent Successfully');
+
+  this.formData = {
+    Full_Name: '',
+    Email: '',
+    Phone: '',
+    Services: '',
+    Requirements: ''
+  };
+
+  this.selectedService = '';
+}
+
+  
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
   }

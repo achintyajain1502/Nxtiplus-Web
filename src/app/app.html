@@ -67,8 +67,11 @@
           and efficient teams of designers and programmers.
         </p>
         <p>
-          We deliver next-generation application software and current technologies
-          to solve enterprise problems in fast and cost-effective ways.
+          We inspire to deliver next-generation application software and the latest
+          technologies to enterprises to solve their problems in a fast and cost-effective
+          way. We work by following the customer-first approach and aspire for customer satisfaction.
+          We aim to be the best solutions provider for worth and integrity for organizations present all
+          over the world.
         </p>
       </article>
 
@@ -203,10 +206,10 @@
         </iframe>
       </div>
 
-      <form class="form-box">
-        <input pInputText type="text" placeholder="Full name" class="form-control" aria-label="Full name">
-        <input pInputText type="email" placeholder="Email address" class="form-control" aria-label="Email address">
-        <input pInputText type="tel" placeholder="Phone number" class="form-control" aria-label="Phone number">
+      <form class="form-box" (ngSubmit)="submitForm()">
+        <input pInputText type="text" placeholder="Full name" class="form-control" [(ngModel)]="formData.Full_Name"  name="Full_Name" aria-label="Full name">
+        <input pInputText type="email" placeholder="Email address" class="form-control" [(ngModel)]="formData.Email" name="Email" aria-label="Email address">
+        <input pInputText type="tel" placeholder="Phone number" class="form-control" [(ngModel)]="formData.Phone" name="Phone" aria-label="Phone number">
         <div class="service-select-wrapper">
         <p-select
           [(ngModel)]="selectedService"
@@ -218,8 +221,8 @@
           styleClass="service-select">
         </p-select>
         </div>
-        <textarea pInputText rows="5" placeholder="Project requirements" class="form-control textarea-control" aria-label="Project requirements"></textarea>
-        <button pButton type="button" label="Send Message" icon="pi pi-send" class="send-btn"></button>
+        <textarea pInputText rows="5" placeholder="Project requirements" class="form-control textarea-control" [(ngModel)]="formData.Requirements" name="Requirements" aria-label="Project requirements"></textarea>
+        <button pButton type="submit" label="Send Message" icon="pi pi-send" class="send-btn"></button>
       </form>
     </div>
   </section>
