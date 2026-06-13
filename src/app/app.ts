@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SupabaseService } from './services/supabase.service';
@@ -21,10 +21,11 @@ import { TableModule } from 'primeng/table';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
   menuOpen = false;
   isScrolled = false;
   selectedService = '';
+  visitorCount = signal(99);
 
   navItems = [
     { label: 'Home', href: '#home' },
@@ -261,6 +262,31 @@ export class App {
   constructor(
   private supabaseService: SupabaseService
   ) {}
+
+  ngOnInit() {
+    this.updateVisitorCount();
+  }
+
+  private async updateVisitorCount() {
+    if (typeof localStorage === 'undefined' || typeof sessionStorage === 'undefined') {
+      return;
+    }
+
+    const sessionKey = 'nxtiplus_visit_counted';
+    const procedureName = sessionStorage.getItem(sessionKey)
+      ? 'get_visitor_count'
+      : 'increment_visitor_count';
+
+    const { data, error } = await this.supabaseService.supabase.rpc(procedureName);
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    this.visitorCount.set(Number(data ?? 99));
+    sessionStorage.setItem(sessionKey, 'true');
+  }
 
   async submitForm() {
   console.log(this.formData);
