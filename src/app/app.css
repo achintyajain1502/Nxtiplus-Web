@@ -255,6 +255,7 @@
   gap: clamp(24px, 5vw, 70px);
   align-items: start;
   margin-bottom: 32px;
+  text-align: justify;
 }
 
 .section-heading.compact {
