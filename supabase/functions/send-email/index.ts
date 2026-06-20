@@ -1,24 +1,15 @@
 import { Resend } from "npm:resend@2.0.0";
-
-const resend = new Resend(
-  Deno.env.get("RESEND_API_KEY")
-);
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const resend = new Resend(Deno.env.get("re_9EqyDW4u_2GwKTx6ev61cvTGKxCsnb6MS")!);
+
 Deno.serve(async (req) => {
-
-  if (req.method === "OPTIONS") {
-    return new Response("ok", {
-      headers: corsHeaders,
-    });
-  }
-
   try {
+
+    const body = await req.json();
 
     const {
       full_name,
@@ -26,14 +17,17 @@ Deno.serve(async (req) => {
       phone,
       service,
       requirements
-    } = await req.json();
+    } = body;
 
     const { error } = await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: ["binayc.ghosh@gmail.com","bcg.nxtiplus@gmail.com"],
+      to: ["binayc.ghosh@gmail.com"],
+
       subject: "New Contact Form Submission",
+
       html: `
         <h2>New Contact Form Submission</h2>
+
         <p><b>Name:</b> ${full_name}</p>
         <p><b>Email:</b> ${email}</p>
         <p><b>Phone:</b> ${phone}</p>
@@ -45,37 +39,21 @@ Deno.serve(async (req) => {
     if (error) {
       return new Response(
         JSON.stringify(error),
-        {
-          status: 500,
-          headers: {
-            ...corsHeaders,
-            "Content-Type": "application/json"
-          }
-        }
+        { status: 500 }
       );
     }
 
     return new Response(
       JSON.stringify({ success: true }),
-      {
-        status: 200,
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "application/json"
-        }
-      }
+      { status: 200 }
     );
 
   } catch (err) {
+
     return new Response(
       JSON.stringify(err),
-      {
-        status: 500,
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "application/json"
-        }
-      }
+      { status: 500 }
     );
+
   }
 });

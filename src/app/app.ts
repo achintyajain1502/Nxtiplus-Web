@@ -284,7 +284,7 @@ export class App implements OnInit {
       return;
     }
 
-    this.visitorCount.set(Number(data ?? 99));
+    this.visitorCount.set(Number(data ?? 999));
     sessionStorage.setItem(sessionKey, 'true');
   }
 
@@ -311,7 +311,7 @@ export class App implements OnInit {
   }
 
   await fetch(
-  'https://idgvpgfnqkjqquztbvyg.functions.supabase.co/send-email',
+  'https://ijgwzweclxumdicnqqla.supabase.co/functions/v1/send-email',
   {
     method: 'POST',
     headers: {
